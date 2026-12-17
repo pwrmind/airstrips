@@ -1,6 +1,7 @@
 RewriteEngine On
-RewriteRule ^(data)/ - [F,L]
-RewriteRule ^config\..*\.php$ - [F,L]
-RewriteCond %{REQUEST_FILENAME} -f
-RewriteRule ^ - [L]
+
+# Блокируем прямой доступ к конфигу, базе и исходникам лендингов
+RewriteRule ^(config\.php|leads\.sqlite|sites/) - [F,L]
+
+# Всё остальное — в единый фронт-контроллер
 RewriteRule ^ index.php [QSA,L]
