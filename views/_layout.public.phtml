@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= htmlspecialchars($title ?? 'Airstrips', ENT_QUOTES) ?></title>
+    <meta name="description" content="<?= htmlspecialchars($strip['meta_description'] ?? '', ENT_QUOTES) ?>">
+    <!-- Яндекс.Метрика -->
+    <?php if (!empty($strip['effective_metrika_id'])): ?>
+    <script type="text/javascript">
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+        ym(<?= (int)$strip['effective_metrika_id'] ?>, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
+    </script>
+    <?php endif; ?>
+</head>
+<body>
+    <?= $contentHtml ?>
+</body>
+</html>

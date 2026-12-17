@@ -1,0 +1,5 @@
+<div class="legal-page">
+    <h1>Согласие на обработку персональных данных</h1>
+    <p>Оператор: <?= htmlspecialchars($strip['effective_operator_name'] ?? '', ENT_QUOTES) ?></p>
+    <p>Срок действия согласия: <?= (int)($strip['effective_consent_years'] ?? 3) ?> лет.</p>
+</div>

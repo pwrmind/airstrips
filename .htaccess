@@ -1,0 +1,13 @@
+RewriteEngine On
+
+# Запрещаем прямой доступ к базе данных, логам и конфигам
+RewriteRule ^(data|var)/ - [F,L]
+RewriteRule ^config\..*\.php$ - [F,L]
+
+# Разрешаем прямую отдачу существующей статики из /public/
+RewriteCond %{REQUEST_URI} ^/public/
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Все остальные запросы отправляем в единый фронт-контроллер
+RewriteRule ^ index.php [QSA,L]

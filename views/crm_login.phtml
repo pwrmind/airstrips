@@ -1,0 +1,16 @@
+<div class="row justify-content-center">
+    <div class="col-md-4">
+        <h2>Вход в CRM</h2>
+        <?php if (!empty($error)): ?>
+            <div class="alert alert-danger"><?= htmlspecialchars($error, ENT_QUOTES) ?></div>
+        <?php endif; ?>
+        <form method="post" action="?action=crm_login">
+            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(Csrf::token(), ENT_QUOTES) ?>">
+            <div class="mb-3">
+                <label>Пароль</label>
+                <input type="password" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Войти</button>
+        </form>
+    </div>
+</div>
