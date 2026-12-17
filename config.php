@@ -1,8 +1,6 @@
 <?php
 
 return [
-    // Домен админ-панели (без http:// и порта)
-    'admin_domain'  => 'admin.airstrips.local',
     'password'      => 'secret123',
     'notify_email'  => 'me@example.com',
 
@@ -16,12 +14,23 @@ return [
     // Требовать чекбокс согласия на обработку ПДн (поле name="consent")
     'require_consent' => true,
 
-    // Карта доменов: 'домен' => ['dir' => 'папка_в_sites', 'metrika_id' => 'ID_счетчика']
+    // Карта доменов: 'домен' => ['dir' => 'папка_в_sites', ...]
     'sites' => [
+        // Админка — такой же сайт, но с флагом is_admin.
+        // Главный роутер не пустит на /submit для этого домена.
+        'admin.airstrips.local' => [
+            'dir'      => 'admin',
+            'is_admin' => true,
+        ],
+
         'demo.local' => [
             'dir'        => 'demo',
             'metrika_id' => '',
         ],
-        'psy-help.ru' => ['dir' => 'psy', 'metrika_id' => '12345678'],
+
+        'psy-help.ru' => [
+            'dir'        => 'psy',
+            'metrika_id' => '12345678',
+        ],
     ],
 ];
