@@ -1,4 +1,6 @@
-<div class="error-page">
-    <h1><?= htmlspecialchars($title ?? 'Ошибка', ENT_QUOTES) ?></h1>
-    <p><?= htmlspecialchars($message ?? '', ENT_QUOTES) ?></p>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h3><?= htmlspecialchars($title ?? 'Ошибка', ENT_QUOTES) ?></h3>
+        <p class="mb-0"><?= $message ?></p>
+    </div>
 </div>

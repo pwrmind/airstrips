@@ -4,18 +4,17 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($title ?? 'Airstrips', ENT_QUOTES) ?></title>
-    <meta name="description" content="<?= htmlspecialchars($strip['meta_description'] ?? '', ENT_QUOTES) ?>">
-    <!-- Яндекс.Метрика -->
-    <?php if (!empty($strip['effective_metrika_id'])): ?>
-    <script type="text/javascript">
-        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-        m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-        (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-        ym(<?= (int)$strip['effective_metrika_id'] ?>, "init", { clickmap:true, trackLinks:true, accurateTrackBounce:true, webvisor:true });
-    </script>
-    <?php endif; ?>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <?= $contentHtml ?>
+<body class="bg-light">
+    <div class="container py-5">
+        <?php if (!empty($strip) && !empty($strip['_preview'])): ?>
+            <div class="alert alert-warning py-2 small">
+                Режим предпросмотра полосы <b><?= htmlspecialchars($strip['id'], ENT_QUOTES) ?></b>
+                (домен: <?= htmlspecialchars($strip['domain'], ENT_QUOTES) ?>)
+            </div>
+        <?php endif; ?>
+        <?= $contentHtml ?>
+    </div>
 </body>
 </html>
